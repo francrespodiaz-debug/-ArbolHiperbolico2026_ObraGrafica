@@ -12,13 +12,13 @@
         header h1 { margin: 0 0 0.4rem 0; font-size: 2rem; }
         header p { color: var(--muted); max-width: 720px; margin: 0.4rem auto; font-size: 1.05rem; }
         .container { max-width: 1140px; margin: 2rem auto; padding: 0 1.25rem; }
-        .info-bar { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: 0.95rem; }
+        .info-bar { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
         .section-title { font-size: 1.4rem; margin: 2rem 0 1rem 0; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
         .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
         .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
         .cert-card h3 { margin: 0 0 0.4rem 0; font-size: 1.05rem; }
         .cert-card p { margin: 0 0 1rem 0; font-size: 0.88rem; color: var(--muted); }
-        .btn-pdf { display: inline-block; text-align: center; background-color: var(--accent); color: #ffffff; text-decoration: none; padding: 0.55rem 0.9rem; border-radius: 6px; font-weight: 500; font-size: 0.88rem; }
+        .btn-pdf { display: inline-block; text-align: center; background-color: var(--accent); color: #ffffff; text-decoration: none; padding: 0.55rem 0.9rem; border-radius: 6px; font-weight: 500; }
         .btn-pdf:hover { background-color: #15692d; }
         .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
         .tab-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 0.6rem 1.1rem; border-radius: 20px; cursor: pointer; font-size: 0.92rem; font-weight: 500; }
@@ -105,12 +105,13 @@
         </div>
     </div>
 </div>
+
 <script>
     const seriesConfig = {
-        s1: { name: "Serie 01: Mujer Recostada", folder: "series/mujer_recostada", prefix: "Mujerrecostada", digits: 2, count: 14, support: "Papel Xuan 35g", pdf: "certificados/Certificados_Serie_MujerRecostada.pdf", desc: "Serie 01: Mujer Recostada — 14 estampas originales sobre papel Xuan 35g. Gemelos digitales y análisis de dimensión fractal." },
-        s2: { name: "Serie 02: Antipín", folder: "series/antipin", prefix: "Antipin", digits: 3, count: 20, support: "Papel Hahnemühle 250g", pdf: "certificados/Certificados_Serie_Antipin-v3.pdf", desc: "Serie 02: Antipín — 20 estampas sobre papel Hahnemühle 250g. Registro morfométrico y segmentación binaria." },
-        s3: { name: "Serie 03: Zooformes", folder: "series/zooforme", prefix: "zooforme", digits: 2, count: 10, support: "Papel Hahnemühle 250g", pdf: "certificados/Certificados_Serie_Zooforme_Fran_Crespo.pdf", desc: "Serie 03: Zooformes — 10 estampas sobre papel Hahnemühle 250g. Estudio de condiciones de contorno y Box Counting." },
-        s4: { name: "Serie 04: La Danza de las Sombras", folder: "series/la_danza_de_las_sombras", prefix: "curro", digits: 3, count: 15, support: "Papel Hahnemühle 250g", pdf: "certificados/Certificados_Serie_La_Danza_de_las_Sombras.pdf", desc: "Serie 04: La Danza de las Sombras — 15 estampas sobre papel Hahnemühle 250g. Imágenes de alta resolución y métricas en ImageJ." }
+        s1: { name: "Serie 01: Mujer Recostada", folder: "series/mujer_recostada", prefix: "Mujerrecostada", digits: 2, count: 14, support: "Papel Xuan 35g", pdf: "certificados/Certificados_Serie_MujerRecostada.pdf", desc: "Serie 01: 14 obras sobre papel Xuan 35g." },
+        s2: { name: "Serie 02: Antipín", folder: "series/antipin", prefix: "Antipin", digits: 3, count: 20, support: "Papel Hahnemühle 250g", pdf: "certificados/Certificados_Serie_Antipin-v3.pdf", desc: "Serie 02: 20 obras sobre papel Hahnemühle 250g." },
+        s3: { name: "Serie 03: Zooformes", folder: "series/zooforme", prefix: "zooforme", digits: 2, count: 10, support: "Papel Hahnemühle 250g", pdf: "certificados/Certificados_Serie_Zooforme_Fran_Crespo.pdf", desc: "Serie 03: 10 obras sobre papel Hahnemühle 250g." },
+        s4: { name: "Serie 04: La Danza de las Sombras", folder: "series/la_danza_de_las_sombras", prefix: "curro", digits: 3, count: 15, support: "Papel Hahnemühle 250g", pdf: "certificados/Certificados_Serie_La_Danza_de_las_Sombras.pdf", desc: "Serie 04: 15 obras sobre papel Hahnemühle 250g." }
     };
     const allWorks = [];
     Object.keys(seriesConfig).forEach(key => {
@@ -122,6 +123,7 @@
         }
     });
     const galleryEl = document.getElementById('gallery'), descEl = document.getElementById('serieDesc'), modalEl = document.getElementById('modal'), modalImg = document.getElementById('modalImg'), modalTitle = document.getElementById('modalTitle'), modalMeta = document.getElementById('modalMeta'), modalPdf = document.getElementById('modalPdf');
+
     function renderGallery(filter) {
         galleryEl.innerHTML = '';
         const filtered = filter === 'all' ? allWorks : allWorks.filter(w => w.serieKey === filter);
@@ -129,54 +131,41 @@
         filtered.forEach(work => {
             const card = document.createElement('div');
             card.className = 'art-card';
-            card.innerHTML = `<img class="art-thumb" src="${work.src}" alt="${work.title}" loading="lazy"><div class="art-info"><p class="art-title">${work.title}</p><p class="art-sub">${work.serieName} · ${work.support}</p></div>`;
-            card.addEventListener('click', () => { modalImg.src = work.src; modalTitle.textContent = `${work.title} (${work.serieName})`; modalMeta.textContent = `Soporte: ${work.support} · Archivo: ${work.fileName}`; modalPdf.href = work.pdf; modalEl.classList.add('open'); });
+            card.innerHTML = `<img class="art-thumb" src="${work.src}" alt="${work.title}" loading="lazy"><div class="art-info"><p class="art-title">${work.title}</p><p class="art-sub">${work.serieName}</p></div>`;
+            card.addEventListener('click', () => { modalImg.src = work.src; modalImg.alt = work.title; modalTitle.textContent = `${work.title} (${work.serieName})`; modalMeta.textContent = `Soporte: ${work.support} · Archivo: ${work.fileName}`; modalPdf.href = work.pdf; modalEl.classList.add('open'); });
             galleryEl.appendChild(card);
         });
     }
     document.querySelectorAll('.tab-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderGallery(btn.dataset.serie); }); });
     document.getElementById('closeModal').addEventListener('click', () => modalEl.classList.remove('open'));
     modalEl.addEventListener('click', (e) => { if (e.target === modalEl) modalEl.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modalEl.classList.remove('open'); });
     renderGallery('all');
 </script>
-</body>
-</html>
 
- <!-- 1. Motor de estadísticas privadas GoatCounter -->
-<script data-goatcounter="https://goatcounter.com"
-        async src="//gc.zgo.at/count.js"></script>
+<!-- Motor de estadísticas privadas GoatCounter -->
+<script data-goatcounter="https://goatcounter.com" async src="//gc.zgo.at/count.js"></script>
 
-<!-- 2. Medición invisible de cada obra (.art-card) y PDF (.btn-pdf) -->
 <script>
   document.addEventListener('click', function(e) {
     if (!window.goatcounter) return;
 
-    // A) Si hacen clic en una de las 59 obras del catálogo
     const artCard = e.target.closest('.art-card');
     if (artCard) {
       const titleEl = artCard.querySelector('.art-title');
       if (titleEl) {
         const nombreObra = titleEl.textContent.trim();
-        window.goatcounter.count({
-          path: 'obra/' + nombreObra,
-          title: 'Obra: ' + nombreObra,
-          event: true
-        });
+        window.goatcounter.count({ path: 'obra/' + nombreObra, title: 'Obra: ' + nombreObra, event: true });
       }
       return;
     }
 
-    // B) Si hacen clic en "Ver / Descargar PDF"
     const btnPdf = e.target.closest('.btn-pdf');
     if (btnPdf) {
       const certCard = btnPdf.closest('.cert-card');
       const serieEl = certCard ? certCard.querySelector('h3') : null;
       const nombreSerie = serieEl ? serieEl.textContent.trim() : btnPdf.getAttribute('href');
-      window.goatcounter.count({
-        path: 'pdf/' + nombreSerie,
-        title: 'PDF: ' + nombreSerie,
-        event: true
-      });
+      window.goatcounter.count({ path: 'pdf/' + nombreSerie, title: 'PDF: ' + nombreSerie, event: true });
     }
   });
 </script>
